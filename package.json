@@ -49,19 +49,19 @@
     "update-commit-hash": "git rev-parse --verify --short HEAD > commit-hash"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@playwright/test": "^1.65.1",
-    "@redocly/cli": "^2.83.0",
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "^1.65.2",
+    "@redocly/cli": "^2.87.0",
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@types/express": "^5.0.6",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitejs/plugin-vue": "^6.1.1",
     "jscpd": "5.4.3",
-    "msw": "^3.0.7",
-    "prettier": "3.10.1",
+    "msw": "^3.0.9",
+    "prettier": "3.10.2",
     "secretlint": "14.1.0",
     "start-server-and-test": "^3.0.13",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   },
   "overrides": {
     "@openfga/sdk": {

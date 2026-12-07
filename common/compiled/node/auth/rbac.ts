@@ -12,7 +12,7 @@
  * the flat DB roles column or FGA as before.
  *
  * Usage:
- *   import * as rbac from '@common/node/auth/rbac.ts';
+ *   import * as rbac from '@common/node/auth/rbac';
  *   rbac.setup(() => userService); // call once at startup via auth setup()
  *
  *   // In createToken — fetch tenant/role/permission data to embed in JWT

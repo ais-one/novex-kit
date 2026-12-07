@@ -15,7 +15,7 @@
  *   { user: 'user:1', relation: 'assignee', object: 'role:viewer' }
  *
  * Usage:
- *   import * as fga from '@common/node/auth/openfga.ts';
+ *   import * as fga from '@common/node/auth/openfga';
  *   fga.setup({ apiUrl, storeId, authorizationModelId });
  *
  *   // In createToken — fetch roles from FGA instead of DB column

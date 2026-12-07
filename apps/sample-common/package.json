@@ -11,7 +11,6 @@
   },
   "main": "index.ts",
   "scripts": {
-    "create:app": "node create-app.js",
     "lint": "biome check --config-path ../../biome-node.json",
     "test:unit": "node --test-reporter=spec --experimental-test-coverage --experimental-test-module-mocks --test --test-only ./services/**/__tests__/unit/*.test.ts",
     "test:integration": "exit 0",

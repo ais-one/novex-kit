@@ -36,7 +36,7 @@ Give the app its own `tsconfig.json` — this is the one actually used (and veri
 }
 ```
 
-Also copy that app's `global.d.ts` (ambient `logger` / `__config` / `Express.Request` declarations). Every app that imports `@common/node/logger` needs the `Express.Request` augmentation to typecheck cleanly — even an app with no authenticated routes — because the logger middleware itself references `req.log`/`req.startTime`.
+Also copy that app's `global.d.ts`. It is one line, `/// <reference types="@common/node/global" />`, which pulls in the shared ambient `logger` / `__config` / `Express.Request` declarations from `common/compiled/node/global.d.ts`. Add app-only `Express.Request` properties below that line (interface merging; see `apps/sample-common/global.d.ts`), and never redeclare a shared one. Every app that imports `@common/node/logger` needs the `Express.Request` augmentation to typecheck cleanly — even an app with no authenticated routes — because the logger middleware itself references `req.log`/`req.startTime`.
 
 Two things strict mode surfaces that `strict: false` hides, both hit while building the reference example in `apps/sample-common`/`apps/sample-queue-consumer`:
 

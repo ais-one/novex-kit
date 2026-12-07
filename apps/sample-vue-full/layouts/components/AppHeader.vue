@@ -245,7 +245,7 @@ const unreadMessages = computed(() => props.messages.filter(m => !m.read).length
 }
 
 .header-breadcrumb {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   overflow: hidden;
   white-space: nowrap;
@@ -276,7 +276,7 @@ const unreadMessages = computed(() => props.messages.filter(m => !m.read).length
   border-radius: 9px;
   border: 1.5px solid #a5b4fc;
   background: #f8fafc;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   width: 200px;
   flex-shrink: 1;
@@ -291,7 +291,7 @@ const unreadMessages = computed(() => props.messages.filter(m => !m.read).length
 }
 
 :deep(.search-input-field .ant-input) {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   background: transparent;
 }
@@ -346,7 +346,7 @@ const unreadMessages = computed(() => props.messages.filter(m => !m.read).length
 /* ── User avatar ── */
 :deep(.user-avatar.ant-avatar) {
   background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 700;
   cursor: pointer;
   transition: box-shadow 0.15s;
@@ -381,7 +381,7 @@ const unreadMessages = computed(() => props.messages.filter(m => !m.read).length
 }
 
 .panel-title {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
   color: #0f172a;
@@ -413,7 +413,7 @@ const unreadMessages = computed(() => props.messages.filter(m => !m.read).length
 /* ── Chat items ── */
 :deep(.chat-avatar.ant-avatar) {
   background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
 }

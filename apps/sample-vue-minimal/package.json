@@ -16,6 +16,6 @@
     "@common/vue": "file:../../common/compiled/vue"
   },
   "devDependencies": {
-    "redoc": "^3.2.0"
+    "redoc": "^3.3.0"
   }
 }

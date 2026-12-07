@@ -78,6 +78,6 @@ curl http://127.0.0.1/health/live
 
 ### Creating Own apps/services
 
-- API [backend](docs/create-app.md#creating-a-new-app-or-service) — `create:app` CLI or copy `sample-api`
+- API [backend](docs/create-app.md#creating-a-new-app-or-service) — copy a template app
 - Vue [frontend](docs/create-app.md#creating-a-new-frontend-app)
 - Publish common/** workspaces to [npm](docs/install.md#publishing-packages-to-npm). **for template maintainers ONLY**

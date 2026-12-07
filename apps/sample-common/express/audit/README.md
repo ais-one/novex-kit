@@ -62,9 +62,9 @@ app.delete('/users/:id', async (req, res) => {
 ## Consuming app requirements
 
 - Declare `dbTransaction` on `Express.Request` in the app's own `global.d.ts` — see
-  `apps/sample-rest-app-v2/global.d.ts` for the pattern. This module intentionally doesn't
-  declare it globally itself, matching how `user`/`fga`/`rbac`/`log`/`requestId` are already
-  declared per-app rather than from one shared `.d.ts`.
+  `apps/sample-rest-app-v2/global.d.ts` for the pattern. It's added there, below the reference
+  to the shared `@common/node/global` declarations, because only apps that use this middleware
+  have it.
 - Use a Knex instance connected to PostgreSQL — the triggers this middleware supports
   (`set_config`/`current_setting`) are Postgres-specific.
 - Rolled out first — and, as of this writing, only — in `apps/sample-rest-app-v2`. Copy its

@@ -101,7 +101,7 @@ Features include FIDO2 login and push notifications. SAML/OIDC/OAuth login lives
 
 ## Create New Backend App Or Service
 
-Use the `create:app` CLI or copy `sample-api` — see [create-app.md](create-app.md).
+Copy a template app (`sample-rest-app-v2`, `sample-queue-consumer` or `sample-api`) — see [create-app.md](create-app.md).
 
 ---
 

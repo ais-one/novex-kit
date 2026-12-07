@@ -119,7 +119,7 @@ One npm workspace per database under `db/` (`@db/sample` → `public`, `@db/iam`
 
 ## Creating a new app
 
-Backend (`create:app` CLI from a clean-architecture template, or copy `sample-api`) and frontend (copy `sample-vue-full` or `sample-vue-minimal`): `docs/create-app.md` (the single source of truth). Never develop directly in the `sample-*` templates.
+Backend (copy `sample-rest-app-v2`, `sample-queue-consumer` or `sample-api` by hand) and frontend (copy `sample-vue-full` or `sample-vue-minimal`): `docs/create-app.md` (the single source of truth). Never develop directly in the `sample-*` templates.
 
 ## Code conventions
 
@@ -225,7 +225,7 @@ Route middleware available after `authUser`:
 | `docs/conventions.md`                        | Coding, tooling, commit, and runtime standards                                                                                                                                                                 |
 | `docs/TEST_STRATEGY.md`                      | Test strategy — follow for all test work; [§12](../docs/TEST_STRATEGY.md#12-implementation-checklist-in-order) is the implementation order, `[DECIDE]` items wait for a decision                               |
 | `docs/structure.md`                          | Repo layout — every app, `common/*` package (import name, workspace or not) and `db/*` schema; imported under Repository structure                                                                             |
-| `docs/create-app.md`                         | Creating apps — `create:app` CLI (backend templates, naming rules, post-create steps, adding a template), copying `sample-api`, and creating a Vue frontend                                                    |
+| `docs/create-app.md`                         | Creating apps by hand — copying a backend template (steps, naming rules, adding a template) and creating a Vue frontend                                                                                        |
 | `docs/git.md`                                | Git hooks (setup via `npm install` → `.githooks/setup.sh`, what each hook checks), branch/tag naming, merge flow, hotfix flow, commit messages, pull requests                                                  |
 | `docs/github.md`                             | GitHub repo settings (rulesets, environments, code scanning, Dependabot), CI workflows and required checks, release management                                                                                 |
 | `docs/install.md`                            | Backend, frontend setup, development guide, and workspace reference                                                                                                                                            |
