@@ -70,7 +70,7 @@ export interface RelationDef {
 
 // ─── Express Request extended with t4t table context ─────────────────────────
 
-export interface T4TRequest extends Request {
+export interface T4TRequest extends Request<{ table: string }> {
   table: TableDef;
   fileCount?: Record<string, number>;
 }

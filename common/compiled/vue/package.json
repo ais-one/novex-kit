@@ -6,9 +6,9 @@
     "@ant-design/icons-vue": "^7.0.1",
     "@common/iso": "file:../../vanilla/iso",
     "@common/web": "file:../../vanilla/web",
-    "@sentry/vue": "^11.23.0",
+    "@sentry/vue": "^11.27.0",
     "ant-design-vue": "^4.2.6",
     "vue": "^3.5.47",
-    "vue-router": "^5.6.1"
+    "vue-router": "^5.7.1"
   }
 }
