@@ -4,8 +4,14 @@
   box-sizing: border-box;
 }
 
+/* System font stack: no web font to download. */
+:root {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+}
+
 html,
 body {
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
   height: 100%;

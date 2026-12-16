@@ -90,7 +90,7 @@ const computedValueStyle = computed(() => {
 }
 
 .stat-label {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
   color: #64748b;
@@ -112,7 +112,7 @@ const computedValueStyle = computed(() => {
 }
 
 :deep(.ant-statistic-content) {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
 }
 
 :deep(.ant-statistic-content-value) {
@@ -131,7 +131,7 @@ const computedValueStyle = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   color: #64748b;

@@ -1,81 +1,34 @@
 ## Creating a New App or Service
 
-Novex Kit provides reference template apps that can be used to quickly create new backend applications and services.
+Create a backend app by copying one of the template apps under `apps/` by hand. There's no CLI.
 
-Instead of manually copying an existing application, use the app creation CLI.
+| Template                                                      | Use when                                                                                                               |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| [`apps/sample-rest-app-v2`](../apps/sample-rest-app-v2)       | REST API on the clean architecture (controller → service → repository, strict TypeScript, Knex)                        |
+| [`apps/sample-queue-consumer`](../apps/sample-queue-consumer) | Kafka queue consumer on the clean architecture (strict TypeScript)                                                     |
+| [`apps/sample-api`](../apps/sample-api)                       | Express app on the shared `preRoute()` / `postRoute()` setup (plain JS/TS, not the strict clean-architecture layering) |
 
-### Available Templates
+The clean-architecture rules are in [CLAUDE.md](../.claude/CLAUDE.md#clean-architecture-controller--service--repository).
 
-The following templates are currently available:
+### Steps
 
-| Template                | Description                |
-| ----------------------- | -------------------------- |
-| `sample-rest-app`       | REST API application       |
-| `sample-queue-consumer` | Queue consumer application |
+1. Copy the template folder to a new folder in `apps/`, named by the [naming rules](#naming-rules). Leave out `node_modules` and local files git doesn't track, such as `.env` and `.env.local`:
 
-Reference template apps live under `apps/` — [`apps/sample-rest-app-v2`](../apps/sample-rest-app-v2) and [`apps/sample-queue-consumer`](../apps/sample-queue-consumer) — alongside every other app. Both follow the repo's clean architecture (controller → service → repository, strict TypeScript) — see [CLAUDE.md](../.claude/CLAUDE.md#clean-architecture-controller--service--repository).
+   ```bash
+   cp -R apps/sample-rest-app-v2 apps/my-new-service
+   rm -rf apps/my-new-service/node_modules apps/my-new-service/.env apps/my-new-service/.env.local
+   ```
 
-### Create a New App
+2. Set `name` in the new app's `package.json` to `@apps/<app-name>` (e.g. `@apps/my-new-service`).
+3. Search the copy for the template's name (`grep -rn sample-rest-app-v2 apps/my-new-service`) and change it wherever it identifies the app, such as paths in the `Dockerfile` or a service name in `.env.json`.
+4. Set up its configuration:
+   - `.env.json`: non-sensitive structured settings.
+   - `.env`: development secrets. If the template has a `.env.sample` (`sample-rest-app-v2` does), copy it to `.env` and fill it in.
+   - Never commit secrets. Outside development, inject them from environment variables or a secret manager.
+5. Run `npm install` from the repository root. The `apps/*` workspace glob picks up the new folder; commit the `package-lock.json` change with the app.
+6. Start it: `npm run start --workspace apps/my-new-service`.
 
-Run the following command from the repository root:
-
-```bash
-npm run create:app --workspace=apps/sample-common
-```
-
-The CLI will display the available templates:
-
-```text
-🚀 Create new app
-
-Available templates:
-
-  1. sample-rest-app
-  2. sample-queue-consumer
-
-Choose template [1-2]:
-```
-
-Select the template you want to use, then provide the name of the new application:
-
-```text
-Choose template [1-2]: 1
-
-App name: my-new-service
-```
-
-The CLI will copy the selected template into the `apps` directory:
-
-```text
-apps/
-└── my-new-service/
-```
-
-The CLI copies the template folder as-is (including any untracked local files in it, such as a `.env`), then sets the `name` in the new app's `package.json` to `@apps/<app-name>`.
-
-Example output:
-
-```text
-📦 Using template: sample-rest-app
-📁 Creating: apps/my-new-service
-
-✔ Template copied
-✔ package.json updated
-
-✨ Done!
-
-Created:
-  apps/my-new-service
-
-Run:
-  npm run start --workspace apps/my-new-service
-```
-
-### After Creating the App
-
-1. Run `npm install` from the repository root — the new folder is picked up by the `apps/*` workspace glob, and this links it and records it in `package-lock.json` (commit the lockfile change with the app).
-2. If the template has a `.env.sample` (`sample-rest-app` does), copy it to `.env` in the new app and fill it in. Never commit secrets — inject them from environment variables or a secret manager outside development.
-3. Start it: `npm run start --workspace apps/my-new-service`.
+Never develop directly in `sample-*` templates: copy them first.
 
 ### Naming Rules
 
@@ -105,56 +58,13 @@ payment service
 
 ### Adding a New Template
 
-Reference template apps are maintained under `apps/`, alongside every other app.
-
-For example:
-
-```text
-apps/
-├── sample-rest-app-v2/
-└── sample-queue-consumer/
-```
-
-To add a new template:
-
-1. Create a new app directory under `apps/`.
-2. Add the application starter code.
-3. Add or update its `package.json`.
-4. Register the template in [`apps/sample-common/create-app.js`](../apps/sample-common/create-app.js).
-
-For example:
-
-```js
-const templates = {
-  'sample-rest-app': 'sample-rest-app-v2',
-  'sample-queue-consumer': 'sample-queue-consumer',
-  'my-new-template': 'my-new-template-sample',
-};
-```
-
-After registering the template, it will automatically become available when running:
-
-```bash
-npm run create:app --workspace=apps/sample-common
-```
-
-**Important:** the generated application is created under `apps/` and is considered **userland content**. Template maintainers should keep reusable starter code in its own dedicated app under `apps/` (e.g. `sample-rest-app-v2`) rather than modifying a generated application to serve as a future template.
-
-### Or Copy `sample-api`
-
-For an Express app on the shared `preRoute()` / `postRoute()` setup (plain JS/TS, not the strict clean-architecture templates):
-
-1. Copy `apps/sample-api` to a new folder in `apps/`, named in kebab-case (same [naming rules](#naming-rules)), and set `name` in its `package.json` (e.g. `@apps/my-service`).
-2. Edit `.env.json` (non-sensitive structured settings) and `.env.local` / `.env` (development secrets) in the new folder. Outside development, inject secrets from environment variables or a secret manager — never commit them.
-3. Run `npm install` from the repository root to link the new workspace.
-
-Never develop directly in `sample-api` or any other `sample-*` template — copy it first.
+To add a new backend template, create it as its own `sample-*` app under `apps/` and add it to the table above. Don't turn an app created from a template into a template: apps created from templates are userland code.
 
 ---
 
 ## Creating a New Frontend App
 
-There's no CLI for frontends — copy one of the two Vue templates. Pick the one that matches your needs:
+Copy one of the two Vue templates. Pick the one that matches your needs:
 
 | Template                                                | Use when                                                                                             |
 | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |

@@ -52,7 +52,7 @@ Both End-user and Contributor must read and follow the documentation below.
   - [Design Features](docs/NOTES.md#design-features)
   - [Engineering standards](docs/conventions.md) format, lint, commit message, language, tooling, etc.
   - [Housekeeping](docs/housekeeping.md) dependency and GitHub Actions updates — Dependabot plus on-demand Claude Code commands
-  - [Testing](docs/testing.md)
+  - [Testing](docs/TEST_STRATEGY.md)
   - [OPTIONAL: Roadmap](docs/NOTES.md#roadmap)
   - [OPTIONAL: repo custom properties](https://docs.github.com/en/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization)
 
@@ -78,6 +78,6 @@ curl http://127.0.0.1/health/live
 
 ### Creating Own apps/services
 
-- API [backend](docs/create-app.md#creating-a-new-app-or-service) — `create:app` CLI or copy `sample-api`
+- API [backend](docs/create-app.md#creating-a-new-app-or-service) — copy a template app
 - Vue [frontend](docs/create-app.md#creating-a-new-frontend-app)
 - Publish common/** workspaces to [npm](docs/install.md#publishing-packages-to-npm). **for template maintainers ONLY**

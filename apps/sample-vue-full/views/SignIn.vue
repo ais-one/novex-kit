@@ -323,7 +323,7 @@ const oauthLogin = () => {
 
   display: flex;
   min-height: 100vh;
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: var(--font-sans);
   background: var(--navy-950);
 }
 
@@ -397,7 +397,7 @@ const oauthLogin = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 900;
   font-size: 20px;
   color: #fff;
@@ -405,7 +405,7 @@ const oauthLogin = () => {
 }
 
 .brand-wordmark {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 21px;
   font-weight: 700;
   color: #dde4f5;
@@ -430,7 +430,7 @@ const oauthLogin = () => {
 }
 
 .pitch-heading {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(40px, 4.8vw, 70px);
   font-weight: 900;
   line-height: 1.04;
@@ -513,7 +513,7 @@ const oauthLogin = () => {
 }
 
 .form-head h1 {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 30px;
   font-weight: 700;
   color: var(--slate-900);
@@ -569,7 +569,7 @@ const oauthLogin = () => {
   border-radius: 9px;
   border: 1.5px solid var(--slate-200);
   background: var(--slate-50);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   color: var(--slate-900);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
@@ -587,7 +587,7 @@ const oauthLogin = () => {
   box-shadow: none;
   background: transparent;
   font-size: 14px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
 }
 
 :deep(.ant-input-affix-wrapper.ant-input-affix-wrapper-lg:hover),
@@ -618,7 +618,7 @@ const oauthLogin = () => {
 :deep(.force-check) {
   font-size: 13px;
   color: var(--slate-500);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
 }
 
 :deep(.force-check .ant-checkbox-checked .ant-checkbox-inner) {
@@ -638,7 +638,7 @@ const oauthLogin = () => {
 :deep(.btn-main.ant-btn-primary) {
   height: 46px;
   border-radius: 9px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -674,7 +674,7 @@ const oauthLogin = () => {
 :deep(.btn-oauth.ant-btn-default) {
   height: 46px;
   border-radius: 9px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
   border: 1.5px solid var(--slate-200);

@@ -6,7 +6,7 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
-import pathToRegexp from 'path-to-regexp';
+import { match } from 'path-to-regexp';
 import * as authService from '../auth/jwt.ts';
 import * as shutdown from '../errors/shutdown.ts';
 import { healthRouter } from '../health/router.ts';
@@ -184,9 +184,8 @@ const preRoute = (opts: { skipBodyParsing?: boolean } = {}) => {
     // client request body must match request content-type, if applicaion/json, body cannot be null/undefined
     try {
       app.use((req, res, next) => {
-        const rawMatch = BODYPARSER_RAW_ROUTES?.split(',')?.find((route: string) =>
-          pathToRegexp.match(route)(req.originalUrl),
-        );
+        // match on req.path (no query string) so `/webhooks/x?y=1` still counts as a raw route
+        const rawMatch = BODYPARSER_RAW_ROUTES?.split(',')?.find((route: string) => match(route)(req.path));
         if (rawMatch) {
           // raw routes - ignore bodyparser json
           next();

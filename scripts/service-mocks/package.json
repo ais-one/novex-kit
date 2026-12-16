@@ -11,11 +11,11 @@
   },
   "dependencies": {
     "kafkajs": "^2.2.4",
-    "oidc-provider": "^9.14.0"
+    "oidc-provider": "^9.16.1"
   },
   "devDependencies": {
     "@js-ak/kafkajs-mock": "^1.0.0",
-    "ioredis-mock": "^8.13.1",
+    "ioredis-mock": "^9.0.0",
     "saml-idp": "^1.2.1"
   }
 }

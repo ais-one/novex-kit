@@ -1,7 +1,7 @@
 <template>
   <a-card class="member-card" :bordered="false" hoverable>
     <div class="member-inner">
-      <a-avatar :size="52" :style="{ background: avatarColor, fontFamily: 'DM Sans, sans-serif', fontSize: '20px', fontWeight: 700, flexShrink: 0 }">
+      <a-avatar :size="52" :style="{ background: avatarColor, fontFamily: 'var(--font-sans)', fontSize: '20px', fontWeight: 700, flexShrink: 0 }">
         {{ initials }}
       </a-avatar>
       <div class="member-info">
@@ -64,7 +64,7 @@ const initials = computed(() =>
 }
 
 .member-name {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 700;
   color: #0f172a;
@@ -74,7 +74,7 @@ const initials = computed(() =>
 }
 
 .member-role-tag {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   width: fit-content;
 }

@@ -10,7 +10,7 @@ whichever apps chose a Postgres+Knex stack, not template-wide (a Drizzle-based a
 
 **The database side is out of scope here.** Tables (`audit_log`, `hard_delete_log`,
 `audit_registry`), trigger functions, the triggers themselves, and `pgaudit` config are a
-per-database migration concern — see the design doc §2-§5. This module only guarantees the
+per-database migration concern — see the design doc [§2](../../../../docs/design/pg-audit-implementation.md#2-tables)-[§5](../../../../docs/design/pg-audit-implementation.md#5-configuration). This module only guarantees the
 four `SET LOCAL` values those triggers read are actually set before a query runs.
 
 ## `auditContext(db)` — `audit-context.ts`
@@ -41,7 +41,7 @@ app.patch('/orders/:id', async (req, res) => {
 ```
 
 Multiple statements inside one `req.dbTransaction()` call share the same `transaction_id`,
-letting `audit_log` reconstruct exactly what changed atomically — see the design doc §6.4.
+letting `audit_log` reconstruct exactly what changed atomically — see the design doc [§6.4](../../../../docs/design/pg-audit-implementation.md#64-route-examples).
 
 ## `hardDelete()` — `hard-delete.ts`
 
@@ -62,9 +62,9 @@ app.delete('/users/:id', async (req, res) => {
 ## Consuming app requirements
 
 - Declare `dbTransaction` on `Express.Request` in the app's own `global.d.ts` — see
-  `apps/sample-rest-app-v2/global.d.ts` for the pattern. This module intentionally doesn't
-  declare it globally itself, matching how `user`/`fga`/`rbac`/`log`/`requestId` are already
-  declared per-app rather than from one shared `.d.ts`.
+  `apps/sample-rest-app-v2/global.d.ts` for the pattern. It's added there, below the reference
+  to the shared `@common/node/global` declarations, because only apps that use this middleware
+  have it.
 - Use a Knex instance connected to PostgreSQL — the triggers this middleware supports
   (`set_config`/`current_setting`) are Postgres-specific.
 - Rolled out first — and, as of this writing, only — in `apps/sample-rest-app-v2`. Copy its

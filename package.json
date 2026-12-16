@@ -33,6 +33,7 @@
     "git:branch": "git rev-parse --abbrev-ref HEAD",
     "check": "biome check",
     "check:write": "biome check --write .",
+    "docs:check-links": "node scripts/check-doc-links.ts",
     "ci:audit": "npm audit --audit-level=high --omit=dev",
     "ci:biome": "biome ci .",
     "ci:dup": "npm run ci:dup:root; r=$?; npm run ci:dup:apps || r=1; npm run ci:dup:db || r=1; exit $r",
@@ -48,19 +49,19 @@
     "update-commit-hash": "git rev-parse --verify --short HEAD > commit-hash"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7",
-    "@playwright/test": "^1.65.0",
-    "@redocly/cli": "^2.77.0",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "^1.66.0",
+    "@redocly/cli": "^2.94.0",
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@types/express": "^5.0.6",
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@vitejs/plugin-vue": "^6.1.1",
     "jscpd": "5.4.3",
-    "msw": "^3.0.5",
-    "prettier": "3.9.10",
-    "secretlint": "13.1.0",
+    "msw": "^3.0.11",
+    "prettier": "3.10.3",
+    "secretlint": "14.1.0",
     "start-server-and-test": "^3.0.13",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.4"
   },
   "overrides": {
     "@openfga/sdk": {

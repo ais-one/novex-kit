@@ -155,7 +155,7 @@ watch(
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-weight: 900;
   font-size: 17px;
   color: #fff;
@@ -164,7 +164,7 @@ watch(
 }
 
 .brand-name {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 700;
   color: #dde4f5;
@@ -198,7 +198,7 @@ watch(
   gap: 8px;
   height: 38px;
   border-radius: 8px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   color: #94a3b8 !important;
   padding: 0 12px;

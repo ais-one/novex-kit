@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
 }
 
 .footer-brand {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 700;
   color: #4f46e5;
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
 }
 
 .footer-copy {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   color: #94a3b8;
 }

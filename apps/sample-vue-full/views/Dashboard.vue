@@ -73,7 +73,7 @@
                     </template>
                     <a-list-item-meta>
                       <template #avatar>
-                        <a-avatar :style="{ background: item.color, fontFamily: 'DM Sans, sans-serif', fontWeight: 700 }">
+                        <a-avatar :style="{ background: item.color, fontFamily: 'var(--font-sans)', fontWeight: 700 }">
                           {{ item.initials }}
                         </a-avatar>
                       </template>
@@ -386,7 +386,7 @@ const announcements = ref([
 
 <style scoped>
 .dashboard {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
 }
 
 :deep(.dash-card) {
@@ -402,7 +402,7 @@ const announcements = ref([
 }
 
 :deep(.dash-card .ant-card-head-title) {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
   color: #0f172a;
@@ -432,7 +432,7 @@ const announcements = ref([
 }
 
 .comment-author {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 700;
   color: #0f172a;
@@ -485,7 +485,7 @@ const announcements = ref([
 }
 
 .link-title {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
   color: #1e293b;
@@ -538,13 +538,13 @@ const announcements = ref([
 }
 
 .announcement-time {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   color: #94a3b8;
 }
 
 .announcement-title {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
   color: #0f172a;
@@ -552,7 +552,7 @@ const announcements = ref([
 }
 
 .announcement-body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   color: #64748b;
   margin: 0;
