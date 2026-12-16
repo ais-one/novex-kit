@@ -51,7 +51,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@playwright/test": "^1.66.0",
-    "@redocly/cli": "^2.92.0",
+    "@redocly/cli": "^2.94.0",
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@types/express": "^5.0.6",
     "@vitejs/plugin-vue": "^6.1.1",
@@ -61,7 +61,7 @@
     "secretlint": "14.1.0",
     "start-server-and-test": "^3.0.13",
     "typescript": "^7.0.2",
-    "vite": "^8.4.3"
+    "vite": "^8.4.4"
   },
   "overrides": {
     "@openfga/sdk": {
